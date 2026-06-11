@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DINESH R | Cybersecurity Engineer — Portfolio</title>
+  <meta name="description"
+    content="Dinesh R — Cybersecurity Engineer & Full-Stack Developer. B.E. CSE (Cyber Security) at SKCET, Coimbatore. Explore my mission files, skill matrix, and field operations.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap"
+    rel="stylesheet">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+  <script type="module" crossorigin src="./assets/index-CKZwaBla.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BqnKZkJs.css">
+</head>
+
+<body>
+
+  <!-- ========== LOADING SCREEN ========== -->
+  <div id="loading-screen">
+    <div class="boot-container">
+      <div class="boot-logo">⟐ DINESH.SYS ⟐</div>
+      <div class="boot-lines" id="boot-lines">
+        <div class="boot-line" style="--delay:0">[SYS] Initializing neural interface............... <span
+            class="ok">OK</span></div>
+        <div class="boot-line" style="--delay:1">[NET] Establishing encrypted connection........... <span
+            class="ok">OK</span></div>
+        <div class="boot-line" style="--delay:2">[SEC] Running threat assessment protocols.......... <span
+            class="ok">OK</span></div>
+        <div class="boot-line" style="--delay:3">[DB ] Loading agent profile from secure vault...... <span
+            class="ok">OK</span></div>
+        <div class="boot-line" style="--delay:4">[GPU] Rendering 3D environment.................... <span
+            class="ok">OK</span></div>
+        <div class="boot-line" style="--delay:5">[AUTH] Credentials verified. ACCESS GRANTED.</div>
+      </div>
+      <div class="loading-bar">
+        <div class="loading-progress" id="loading-progress"></div>
+      </div>
+      <div class="loading-percent" id="loading-percent">0%</div>
+    </div>
+  </div>
+
+  <!-- ========== 3D BACKGROUND ========== -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- ========== OVERLAYS ========== -->
+  <div id="scan-lines"></div>
+  <div id="vignette"></div>
+
+  <!-- ========== METAVERSE HUD ========== -->
+  <button id="btn-return-hub" class="btn-cyber"
+    style="position: fixed; top: 20px; left: 20px; z-index: 200; display: none;">
+    <span class="btn-content">⟪ RETURN TO HUB</span>
+  </button>
+
+  <div id="metaverse-instruction"
+    style="position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); font-family: 'Share Tech Mono', monospace; color: #00ff88; font-size: 0.9rem; z-index: 10; text-shadow: 0 0 10px rgba(0,255,136,0.6); letter-spacing: 2px; text-align: center; pointer-events: none;">
+    [ CLICK ON TERMINALS OR DRAG TO EXPLORE ]
+  </div>
+
+  <!-- Story Progress (left side) -->
+  <div id="story-progress">
+    <div class="sp-dot active" data-ch="0"><span>I</span></div>
+    <div class="sp-dot" data-ch="1"><span>II</span></div>
+    <div class="sp-dot" data-ch="2"><span>III</span></div>
+    <div class="sp-dot" data-ch="3"><span>IV</span></div>
+    <div class="sp-dot" data-ch="4"><span>V</span></div>
+    <div class="sp-dot" data-ch="5"><span>VI</span></div>
+    <div class="sp-dot" data-ch="6"><span>VII</span></div>
+    <div class="sp-dot" data-ch="7"><span>VIII</span></div>
+    <div class="sp-dot" data-ch="8"><span>IX</span></div>
+  </div>
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav id="cyber-nav">
+    <div class="nav-brand">
+      <span class="nav-logo">⟐</span>
+      <span class="nav-name">DINESH<span class="accent">.SYS</span></span>
+    </div>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#hero" class="nav-link active" data-section="hero">HOME</a></li>
+      <li><a href="#about" class="nav-link" data-section="about">ABOUT</a></li>
+      <li><a href="#skills" class="nav-link" data-section="skills">SKILLS</a></li>
+      <li><a href="#projects" class="nav-link" data-section="projects">MISSIONS</a></li>
+      <li><a href="#opensource" class="nav-link" data-section="opensource">OPEN SRC</a></li>
+      <li><a href="#experience" class="nav-link" data-section="experience">OPS LOG</a></li>
+      <li><a href="#profiles" class="nav-link" data-section="profiles">STATS</a></li>
+      <li><a href="#certifications" class="nav-link" data-section="certifications">CERTS</a></li>
+      <li><a href="#contact" class="nav-link" data-section="contact">COMMS</a></li>
+    </ul>
+    <div class="nav-status">
+      <span class="status-dot"></span> SECURE
+    </div>
+  </nav>
+
+  <!-- ========== SIDE HUD ========== -->
+  <div class="side-hud left-hud">
+    <div class="hud-line"></div>
+    <div class="hud-coords" id="hud-coords">
+      <span>X: 000.00</span>
+      <span>Y: 000.00</span>
+    </div>
+  </div>
+  <div class="side-hud right-hud">
+    <div class="hud-line"></div>
+    <div class="scroll-indicator" id="scroll-indicator">
+      <span class="scroll-pct">0%</span>
+      <div class="scroll-track">
+        <div class="scroll-thumb"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main id="main-content">
+
+    <!-- ===== HERO ===== -->
+    <section id="hero" class="section">
+      <div class="hero-content">
+        <div class="hero-status">
+          <span class="blink-dot"></span>
+          <span class="status-text">SYSTEM ONLINE — PORTFOLIO LOADED</span>
+        </div>
+        <div class="hero-greeting">Hi, I'm</div>
+        <h1 class="glitch-text" data-text="DINESH R">DINESH R</h1>
+        <p class="hero-designation">
+          <span class="typing-text">CYBERSECURITY ENGINEER &amp; FULL-STACK DEVELOPER</span>
+        </p>
+        <div class="hero-coords">
+          <span class="coord-item">▸ LAT: 11.0168° N</span>
+          <span class="coord-item">▸ LONG: 76.9558° E</span>
+          <span class="coord-item">▸ LOC: COIMBATORE, INDIA</span>
+        </div>
+        <div class="hero-cta">
+          <a href="#projects" class="btn-cyber btn-primary" id="btn-missions">
+            <span class="btn-border"></span>
+            <span class="btn-content">▶ VIEW PROJECTS</span>
+          </a>
+          <a href="#contact" class="btn-cyber btn-secondary">
+            <span class="btn-border"></span>
+            <span class="btn-content">◆ CONTACT ME</span>
+          </a>
+        </div>
+        <div class="hero-scanner">
+          <div class="scanner-line"></div>
+          <span>SCANNING COORDINATES</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section id="about" class="section">
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <h2 class="section-title">&gt;&gt; ABOUT ME</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="about-grid">
+        <div class="dossier-card reveal-el">
+          <div class="card-corner tl"></div>
+          <div class="card-corner tr"></div>
+          <div class="card-corner bl"></div>
+          <div class="card-corner br"></div>
+          <div class="dossier-header">
+            <div class="dual-photo-container">
+              <div class="photo-frame" id="photo-original">
+                <img src="./dinesh-original.jpg" alt="Dinesh R" class="profile-photo">
+                <div class="photo-scan-line"></div>
+                <div class="photo-corner pc-tl"></div>
+                <div class="photo-corner pc-tr"></div>
+                <div class="photo-corner pc-bl"></div>
+                <div class="photo-corner pc-br"></div>
+                <div class="photo-label">ORIGINAL</div>
+              </div>
+              <div class="photo-frame" id="photo-cyber">
+                <img src="./profile.png" alt="Dinesh R — Cyberpunk" class="profile-photo">
+                <div class="photo-scan-line"></div>
+                <div class="photo-corner pc-tl"></div>
+                <div class="photo-corner pc-tr"></div>
+                <div class="photo-corner pc-bl"></div>
+                <div class="photo-corner pc-br"></div>
+                <div class="photo-label">RENDERED</div>
+              </div>
+            </div>
+            <div class="agent-meta">
+              <h3>Dinesh R</h3>
+              <div class="meta-row">B.E. CSE (Cyber Security)</div>
+              <div class="meta-row">SKCET, Coimbatore</div>
+              <div class="meta-row">2nd Year — 4th Semester (2024–2028)</div>
+              <div class="meta-row"><span class="accent">CGPA: 8.14</span></div>
+            </div>
+          </div>
+          <div class="dossier-body">
+            <p>Aspiring Cybersecurity Engineer with a strong foundation in full-stack development and a passion for
+              building secure, intelligent systems. Currently pursuing B.E. in Computer Science Engineering with a
+              specialization in Cyber Security at Sri Krishna College of Engineering and Technology (SKCET), Coimbatore,
+              maintaining a CGPA of 8.14.</p>
+            <p>Experienced in architecting enterprise-grade applications spanning Java Spring Boot microservices,
+              React.js frontends, blockchain-based decentralized networks (Solidity/Hardhat), and locally-deployed AI
+              models using Python FastAPI and Ollama. A Smart India Hackathon (SIH) semi-finalist and internal hackathon
+              champion, with a proven ability to deliver production-quality systems under competitive pressure.</p>
+            <p>Published open-source developer tools on NPM and the Chrome Web Store, solved 370+ DSA problems across
+              competitive platforms, and completed professional certifications from Google, Stanford, and Cisco. Driven
+              by a commitment to develop technology that protects communities, strengthens digital infrastructure, and
+              scales to real-world impact.</p>
+          </div>
+        </div>
+        <div class="stats-grid reveal-el">
+          <div class="stat-card">
+            <div class="stat-value" data-count="6">0</div>
+            <div class="stat-label">MAJOR PROJECTS</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" data-count="8.14" data-decimal="true">0</div>
+            <div class="stat-label">CGPA</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" data-count="377">0</div>
+            <div class="stat-label">DSA PROBLEMS</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" data-count="4">0</div>
+            <div class="stat-label">INTERNSHIPS</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" data-count="3">0</div>
+            <div class="stat-label">CERTIFICATIONS</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" data-count="3">0</div>
+            <div class="stat-label">PUBLISHED TOOLS</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SKILLS ===== -->
+    <section id="skills" class="section">
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <h2 class="section-title">&gt;&gt; SKILL MATRIX</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="skills-container">
+        <div class="skill-category reveal-el">
+          <h3 class="skill-cat-title"><span class="cat-icon">⟐</span> LANGUAGES</h3>
+          <div class="skill-bars">
+            <div class="skill-bar-item"><span class="skill-name">Java</span>
+              <div class="bar-track">
+                <div class="bar-fill" data-width="90"></div>
+              </div><span class="skill-pct">90%</span>
+            </div>
+            <div class="skill-bar-item"><span class="skill-name">Python</span>
+              <div class="bar-track">
+                <div class="bar-fill" data-width="85"></div>
+              </div><span class="skill-pct">85%</span>
+            </div>
+            <div class="skill-bar-item"><span class="skill-name">JavaScript</span>
+              <div class="bar-track">
+                <div class="bar-fill" data-width="88"></div>
+              </div><span class="skill-pct">88%</span>
+            </div>
+            <div class="skill-bar-item"><span class="skill-name">Solidity</span>
+              <div class="bar-track">
+                <div class="bar-fill" data-width="70"></div>
+              </div><span class="skill-pct">70%</span>
+            </div>
+            <div class="skill-bar-item"><span class="skill-name">HTML / CSS</span>
+              <div class="bar-track">
+                <div class="bar-fill" data-width="92"></div>
+              </div><span class="skill-pct">92%</span>
+            </div>
+          </div>
+        </div>
+        <div class="skill-category reveal-el">
+          <h3 class="skill-cat-title"><span class="cat-icon">⟐</span> FRAMEWORKS & PLATFORMS</h3>
+          <div class="skill-bars">
+            <div class="skill-bar-item"><span class="skill-name">Spring Boot</span>
+              <div class="bar-track">
+                <div class="bar-fill" data-width="88"></div>
+              </div><span class="skill-pct">88%</span>
+            </div>
+            <div class="skill-bar-item"><span class="skill-name">React.js</span>
+              <div class="bar-track">
+                <div class="bar-fill" data-width="85"></div>
+              </div><span class="skill-pct">85%</span>
+            </div>
+            <div class="skill-bar-item"><span class="skill-name">Node.js / Express</span>
+              <div class="bar-track">
+                <div class="bar-fill" data-width="80"></div>
+              </div><span class="skill-pct">80%</span>
+            </div>
+            <div class="skill-bar-item"><span class="skill-name">Flutter</span>
+              <div class="bar-track">
+                <div class="bar-fill" data-width="65"></div>
+              </div><span class="skill-pct">65%</span>
+            </div>
+            <div class="skill-bar-item"><span class="skill-name">FastAPI</span>
+              <div class="bar-track">
+                <div class="bar-fill" data-width="72"></div>
+              </div><span class="skill-pct">72%</span>
+            </div>
+          </div>
+        </div>
+        <div class="skill-category reveal-el">
+          <h3 class="skill-cat-title"><span class="cat-icon">⟐</span> DATABASES & TOOLS</h3>
+          <div class="skill-bars">
+            <div class="skill-bar-item"><span class="skill-name">MySQL / PostgreSQL</span>
+              <div class="bar-track">
+                <div class="bar-fill" data-width="82"></div>
+              </div><span class="skill-pct">82%</span>
+            </div>
+            <div class="skill-bar-item"><span class="skill-name">MongoDB</span>
+              <div class="bar-track">
+                <div class="bar-fill" data-width="75"></div>
+              </div><span class="skill-pct">75%</span>
+            </div>
+            <div class="skill-bar-item"><span class="skill-name">Docker</span>
+              <div class="bar-track">
+                <div class="bar-fill" data-width="70"></div>
+              </div><span class="skill-pct">70%</span>
+            </div>
+            <div class="skill-bar-item"><span class="skill-name">Git</span>
+              <div class="bar-track">
+                <div class="bar-fill" data-width="90"></div>
+              </div><span class="skill-pct">90%</span>
+            </div>
+            <div class="skill-bar-item"><span class="skill-name">AWS / Cloud</span>
+              <div class="bar-track">
+                <div class="bar-fill" data-width="65"></div>
+              </div><span class="skill-pct">65%</span>
+            </div>
+          </div>
+        </div>
+        <div class="skill-category reveal-el">
+          <h3 class="skill-cat-title"><span class="cat-icon">⟐</span> SPECIALIZATIONS</h3>
+          <div class="skill-bars">
+            <div class="skill-bar-item"><span class="skill-name">Cybersecurity</span>
+              <div class="bar-track">
+                <div class="bar-fill" data-width="85"></div>
+              </div><span class="skill-pct">85%</span>
+            </div>
+            <div class="skill-bar-item"><span class="skill-name">AI / Machine Learning</span>
+              <div class="bar-track">
+                <div class="bar-fill" data-width="75"></div>
+              </div><span class="skill-pct">75%</span>
+            </div>
+            <div class="skill-bar-item"><span class="skill-name">Blockchain / Web3</span>
+              <div class="bar-track">
+                <div class="bar-fill" data-width="72"></div>
+              </div><span class="skill-pct">72%</span>
+            </div>
+            <div class="skill-bar-item"><span class="skill-name">Computer Vision</span>
+              <div class="bar-track">
+                <div class="bar-fill" data-width="68"></div>
+              </div><span class="skill-pct">68%</span>
+            </div>
+            <div class="skill-bar-item"><span class="skill-name">System Design</span>
+              <div class="bar-track">
+                <div class="bar-fill" data-width="78"></div>
+              </div><span class="skill-pct">78%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Tech Stack Cloud -->
+      <div class="tech-cloud reveal-el">
+        <h3 class="skill-cat-title" style="text-align:center;margin-bottom:1.5rem"><span class="cat-icon">⟐</span>
+          SYSTEMS ONLINE — TECH ARSENAL</h3>
+        <div class="tech-tags">
+          <span class="tech-tag">Java</span><span class="tech-tag">Python</span><span class="tech-tag">JavaScript</span>
+          <span class="tech-tag">Solidity</span><span class="tech-tag">HTML5</span><span class="tech-tag">CSS3</span>
+          <span class="tech-tag">React.js</span><span class="tech-tag">Spring Boot</span><span
+            class="tech-tag">Node.js</span>
+          <span class="tech-tag">Express.js</span><span class="tech-tag">Flutter</span><span
+            class="tech-tag">FastAPI</span>
+          <span class="tech-tag">Vite</span><span class="tech-tag">Streamlit</span><span class="tech-tag">Hardhat</span>
+          <span class="tech-tag">MySQL</span><span class="tech-tag">PostgreSQL</span><span
+            class="tech-tag">MongoDB</span>
+          <span class="tech-tag">SQLite</span><span class="tech-tag">H2</span><span class="tech-tag">TensorFlow</span>
+          <span class="tech-tag">OpenCV</span><span class="tech-tag">YOLOv8</span><span
+            class="tech-tag">Scikit-Learn</span>
+          <span class="tech-tag">Docker</span><span class="tech-tag">Git</span><span class="tech-tag">Postman</span>
+          <span class="tech-tag">AWS</span><span class="tech-tag">IBM Cloud</span><span class="tech-tag">Linux</span>
+          <span class="tech-tag">Three.js</span><span class="tech-tag">Ethers.js</span><span
+            class="tech-tag">Chart.js</span>
+          <span class="tech-tag">Leaflet.js</span><span class="tech-tag">Ollama</span><span
+            class="tech-tag">Kafka</span>
+          <span class="tech-tag">MetaMask</span><span class="tech-tag">SMTP</span><span class="tech-tag">JWT</span>
+          <span class="tech-tag">Tailwind CSS</span><span class="tech-tag">REST APIs</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROJECTS / MISSIONS ===== -->
+    <section id="projects" class="section">
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <h2 class="section-title">&gt;&gt; MISSION FILES</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="missions-grid">
+
+        <!-- MISSION 01 -->
+        <div class="mission-card reveal-el" id="mission-01">
+          <div class="card-corner tl"></div>
+          <div class="card-corner tr"></div>
+          <div class="card-corner bl"></div>
+          <div class="card-corner br"></div>
+          <div class="mission-header">
+            <span class="mission-num">MISSION 01</span>
+            <span class="mission-status status-complete">● COMPLETE</span>
+          </div>
+          <h3 class="mission-name">CIVICCONNECT</h3>
+          <p class="mission-subtitle">Advanced Public Grievance Management System</p>
+          <p class="mission-desc">Full-stack system bridging citizens and municipal authorities. Features 5-tier RBAC,
+            smart SLA auto-escalation engine, geo-duplicate detection within 100m radius, post-resolution citizen
+            ratings, and an AI-powered Citizen Impact Score that algorithmically prioritizes emergencies near schools,
+            hospitals, and high-traffic zones.</p>
+          <div class="mission-tech">
+            <span>Java</span><span>Spring Boot</span><span>React.js</span><span>H2 DB</span><span>REST
+              APIs</span><span>SMTP</span>
+          </div>
+          <div class="mission-highlights">
+            <span>▸ 5-Tier Role-Based Access Control</span>
+            <span>▸ Auto-Escalation (3 Levels)</span>
+            <span>▸ Citizen Impact Score Algorithm</span>
+          </div>
+        </div>
+
+        <!-- MISSION 02 -->
+        <div class="mission-card reveal-el" id="mission-02">
+          <div class="card-corner tl"></div>
+          <div class="card-corner tr"></div>
+          <div class="card-corner bl"></div>
+          <div class="card-corner br"></div>
+          <div class="mission-header">
+            <span class="mission-num">MISSION 02</span>
+            <span class="mission-status status-complete">● COMPLETE</span>
+          </div>
+          <h3 class="mission-name">SENTINEL AI</h3>
+          <p class="mission-subtitle">AI-Powered Security Operations Center</p>
+          <p class="mission-desc">Locally-hosted SOC platform running Mistral-7b on RTX 2050 GPU for 100% data privacy.
+            Detects phishing, deepfakes, CEO fraud, and malicious URLs in real-time. Features campaign detection across
+            departments, MITRE ATT&CK mapping, IOC extraction, and automated executive-ready incident reports.</p>
+          <div class="mission-tech">
+            <span>React.js</span><span>Spring Boot</span><span>Python
+              FastAPI</span><span>Ollama</span><span>MySQL</span><span>Mistral AI</span>
+          </div>
+          <div class="mission-highlights">
+            <span>▸ Local AI — Zero Cloud Dependency</span>
+            <span>▸ MITRE ATT&CK Framework Mapping</span>
+            <span>▸ Coordinated Campaign Detection</span>
+          </div>
+        </div>
+
+        <!-- MISSION 03 -->
+        <div class="mission-card reveal-el" id="mission-03">
+          <div class="card-corner tl"></div>
+          <div class="card-corner tr"></div>
+          <div class="card-corner bl"></div>
+          <div class="card-corner br"></div>
+          <div class="mission-header">
+            <span class="mission-num">MISSION 03</span>
+            <span class="mission-status status-complete">● COMPLETE</span>
+          </div>
+          <h3 class="mission-name">PYROSAFE</h3>
+          <p class="mission-subtitle">Real-Time Climate-Health Intelligence Platform</p>
+          <p class="mission-desc">Proactive healthcare guardian during extreme weather. Uses the Rothfusz Regression
+            Model for true Heat Index calculation, dynamic vulnerability weighting for elderly/workers/chronic illness,
+            automated SMTP email alerts every 15 minutes, and an interactive cooling center map with Leaflet.js.</p>
+          <div class="mission-tech">
+            <span>Java</span><span>Spring
+              Boot</span><span>React.js</span><span>Leaflet.js</span><span>JWT</span><span>OpenWeatherMap</span>
+          </div>
+          <div class="mission-highlights">
+            <span>▸ Rothfusz Regression Heat Index</span>
+            <span>▸ Dynamic Hydration Calculator</span>
+            <span>▸ City-Wide Emergency Broadcasts</span>
+          </div>
+        </div>
+
+        <!-- MISSION 04 -->
+        <div class="mission-card reveal-el" id="mission-04">
+          <div class="card-corner tl"></div>
+          <div class="card-corner tr"></div>
+          <div class="card-corner bl"></div>
+          <div class="card-corner br"></div>
+          <div class="mission-header">
+            <span class="mission-num">MISSION 04</span>
+            <span class="mission-status status-complete">● COMPLETE</span>
+          </div>
+          <h3 class="mission-name">CYBERCHAIN</h3>
+          <p class="mission-subtitle">Blockchain Cyber Threat Intelligence Network</p>
+          <p class="mission-desc">Decentralized Web3 DApp for national cybersecurity intelligence sharing. Solidity
+            smart contracts enforce immutable threat records, consensus-based validation requiring multiple node
+            approvals, and a reputation system rewarding accurate submissions while penalizing false reports.</p>
+          <div class="mission-tech">
+            <span>Solidity</span><span>Hardhat</span><span>Ethers.js</span><span>MetaMask</span><span>Chart.js</span><span>Leaflet.js</span>
+          </div>
+          <div class="mission-highlights">
+            <span>▸ Decentralized Consensus Validation</span>
+            <span>▸ Node Reputation System (500 base)</span>
+            <span>▸ Immutable On-Chain Evidence</span>
+          </div>
+        </div>
+
+        <!-- MISSION 05 -->
+        <div class="mission-card reveal-el" id="mission-05">
+          <div class="card-corner tl"></div>
+          <div class="card-corner tr"></div>
+          <div class="card-corner bl"></div>
+          <div class="card-corner br"></div>
+          <div class="mission-header">
+            <span class="mission-num">MISSION 05</span>
+            <span class="mission-status status-complete">● COMPLETE</span>
+          </div>
+          <h3 class="mission-name">NYAYRA</h3>
+          <p class="mission-subtitle">AI-Powered Legal Aid Platform</p>
+          <p class="mission-desc">Multilingual legal intelligence platform with NLP-driven case classification. Users
+            describe issues in plain language or Tanglish voice input; the AI maps them to specific Indian Acts,
+            recommends authorities, and generates downloadable case reports. Features a lawyer directory across
+            Supreme/High/District courts.</p>
+          <div class="mission-tech">
+            <span>React.js</span><span>Spring Boot</span><span>Tailwind CSS</span><span>Web Speech
+              API</span><span>NLP</span>
+          </div>
+          <div class="mission-highlights">
+            <span>▸ Tanglish/Hinglish Voice Input</span>
+            <span>▸ AI Case Classification Engine</span>
+            <span>▸ Automated Legal Document Generator</span>
+          </div>
+        </div>
+
+        <!-- MISSION 06 -->
+        <div class="mission-card reveal-el" id="mission-06">
+          <div class="card-corner tl"></div>
+          <div class="card-corner tr"></div>
+          <div class="card-corner bl"></div>
+          <div class="card-corner br"></div>
+          <div class="mission-header">
+            <span class="mission-num">MISSION 06</span>
+            <span class="mission-status status-sih">★ SIH SEMI-FINALIST</span>
+          </div>
+          <h3 class="mission-name">SMART TRAFFIC SYSTEM</h3>
+          <p class="mission-subtitle">AI-Powered Adaptive Traffic Management — SIH Project</p>
+          <p class="mission-desc">Computer vision traffic controller using YOLOv8 for real-time vehicle detection and
+            classification. RandomForest ML model predicts congestion before it happens. Features weather-adaptive
+            signals, emergency vehicle priority, smart incident detection, and a Streamlit admin dashboard with live
+            telemetry.</p>
+          <div class="mission-tech">
+            <span>Python</span><span>YOLOv8</span><span>OpenCV</span><span>Scikit-Learn</span><span>Streamlit</span><span>SQLite</span>
+          </div>
+          <div class="mission-highlights">
+            <span>▸ SIH Semi-Finalist + Internal Hackathon Winner</span>
+            <span>▸ YOLOv8 Real-Time Vehicle Detection</span>
+            <span>▸ ML-Powered Predictive Signaling</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== OPEN SOURCE ===== -->
+    <section id="opensource" class="section">
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <h2 class="section-title">&gt;&gt; OPEN CHANNELS</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="opensource-grid">
+        <div class="os-card reveal-el featured">
+          <div class="card-corner tl"></div>
+          <div class="card-corner tr"></div>
+          <div class="card-corner bl"></div>
+          <div class="card-corner br"></div>
+          <div class="os-badge">NPM PUBLISHED</div>
+          <h3>DevMind AI</h3>
+          <p class="os-type">AI-Powered CLI Developer Tool</p>
+          <p>Command-line assistant bringing AI into the terminal — project idea generation, auto code scaffolding,
+            security vulnerability scanning, tech stack recommendations, README generation, and AI debugging. Built with
+            Node.js, Commander.js, and multi-provider AI APIs.</p>
+          <div class="os-links">
+            <a href="https://www.npmjs.com/package/devmind-ai" target="_blank" class="os-link">▸ NPM Package</a>
+            <a href="https://github.com/dhina-514/devmind-ai" target="_blank" class="os-link">▸ GitHub</a>
+          </div>
+          <code class="os-install">npm install -g devmind-ai</code>
+        </div>
+        <div class="os-card reveal-el">
+          <div class="card-corner tl"></div>
+          <div class="card-corner tr"></div>
+          <div class="card-corner bl"></div>
+          <div class="card-corner br"></div>
+          <div class="os-badge">CHROME EXTENSION</div>
+          <h3>Glare Guard</h3>
+          <p class="os-type">Intelligent Screen Dimmer</p>
+          <p>Browser extension with per-site dimming, adjustable strength, auto-brightness detection for bright pages,
+            and cross-device settings sync. Manifest V3 architecture with DOM overlay manipulation.</p>
+        </div>
+        <div class="os-card reveal-el">
+          <div class="card-corner tl"></div>
+          <div class="card-corner tr"></div>
+          <div class="card-corner bl"></div>
+          <div class="card-corner br"></div>
+          <div class="os-badge">CHROME EXTENSION</div>
+          <h3>YT Speed Saver</h3>
+          <p class="os-type">YouTube Playback Speed Memory</p>
+          <p>Remembers and auto-applies your preferred playback speed on YouTube and YouTube Music separately. Handles
+            SPA navigation events and syncs preferences across Chrome profiles.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== EXPERIENCE ===== -->
+    <section id="experience" class="section">
+      <div class="section-header">
+        <span class="section-num">05</span>
+        <h2 class="section-title">&gt;&gt; FIELD OPERATIONS LOG</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item reveal-el">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-date">JAN 2025 — MAY 2025</div>
+            <h3>Deloitte — Data Analytics</h3>
+            <p class="timeline-role">Intern — Data Analytics | Remote</p>
+            <ul>
+              <li>Analyzed datasets, detected anomalies, and extracted actionable trends</li>
+              <li>Prepared analytical reports supporting business decisions using forensic technology</li>
+              <li>Investigated digital evidence and data logs for fraud detection & cybersecurity investigations</li>
+            </ul>
+          </div>
+        </div>
+        <div class="timeline-item reveal-el">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-date">JUN 2025</div>
+            <h3>JP Morgan — Software Engineering</h3>
+            <p class="timeline-role">Intern — Software Engineering | Remote</p>
+            <ul>
+              <li>Integrated Apache Kafka pipelines and built REST API controllers</li>
+              <li>Configured H2 database and backend microservices workflows</li>
+              <li>Implemented and consumed REST APIs for full-stack applications</li>
+            </ul>
+          </div>
+        </div>
+        <div class="timeline-item reveal-el">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-date">JUL 2025 — AUG 2025</div>
+            <h3>IBM SkillsBuild — AI & Cloud</h3>
+            <p class="timeline-role">AI & Cloud Intern | Edunet Foundation × AICTE</p>
+            <ul>
+              <li>Developed cloud-based applications using IBM Cloud platform</li>
+              <li>Explored AI workflows, cloud architecture, and service models</li>
+              <li>Applied AI concepts to real-world small deployment workflows</li>
+            </ul>
+          </div>
+        </div>
+        <div class="timeline-item reveal-el">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-date">2025</div>
+            <h3>Tata — Cybersecurity Analyst</h3>
+            <p class="timeline-role">Cybersecurity Analyst Job Simulation | Remote</p>
+            <ul>
+              <li>Designed custom Identity & Access Management (IAM) solutions</li>
+              <li>Evaluated enterprise IAM strategies and access control frameworks</li>
+              <li>Integrated security policies into enterprise platforms</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CODING PROFILES ===== -->
+    <section id="profiles" class="section">
+      <div class="section-header">
+        <span class="section-num">06</span>
+        <h2 class="section-title">&gt;&gt; COMBAT STATISTICS</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="profiles-grid">
+        <div class="profile-card reveal-el">
+          <div class="card-corner tl"></div>
+          <div class="card-corner tr"></div>
+          <div class="card-corner bl"></div>
+          <div class="card-corner br"></div>
+          <div class="profile-icon">LC</div>
+          <h3>LeetCode</h3>
+          <div class="profile-stat">
+            <span class="big-num" data-count="272">0</span>
+            <span class="stat-suffix">+ Problems Solved</span>
+          </div>
+          <div class="profile-bar-wrap">
+            <div class="profile-bar" data-width="85"></div>
+          </div>
+          <a href="https://leetcode.com/u/dinesh0510/" target="_blank" class="profile-link">▸ View Profile</a>
+        </div>
+        <div class="profile-card reveal-el">
+          <div class="card-corner tl"></div>
+          <div class="card-corner tr"></div>
+          <div class="card-corner bl"></div>
+          <div class="card-corner br"></div>
+          <div class="profile-icon">GFG</div>
+          <h3>GeeksforGeeks</h3>
+          <div class="profile-stat">
+            <span class="big-num" data-count="105">0</span>
+            <span class="stat-suffix">+ Problems Solved</span>
+          </div>
+          <div class="profile-bar-wrap">
+            <div class="profile-bar" data-width="65"></div>
+          </div>
+          <a href="https://www.geeksforgeeks.org/profile/dhinesh0510" target="_blank" class="profile-link">▸ View
+            Profile</a>
+        </div>
+        <div class="profile-card reveal-el">
+          <div class="card-corner tl"></div>
+          <div class="card-corner tr"></div>
+          <div class="card-corner bl"></div>
+          <div class="card-corner br"></div>
+          <div class="profile-icon">GH</div>
+          <h3>GitHub</h3>
+          <div class="profile-stat">
+            <span class="big-num">Active</span>
+            <span class="stat-suffix">Open Source Contributor</span>
+          </div>
+          <div class="profile-bar-wrap">
+            <div class="profile-bar" data-width="90"></div>
+          </div>
+          <a href="https://github.com/dhina-514" target="_blank" class="profile-link">▸ View Profile</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CERTIFICATIONS ===== -->
+    <section id="certifications" class="section">
+      <div class="section-header">
+        <span class="section-num">07</span>
+        <h2 class="section-title">&gt;&gt; SECURITY CLEARANCES</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="certs-grid">
+        <div class="cert-card reveal-el">
+          <div class="card-corner tl"></div>
+          <div class="card-corner tr"></div>
+          <div class="card-corner bl"></div>
+          <div class="card-corner br"></div>
+          <div class="cert-issuer">GOOGLE</div>
+          <h3>Cybersecurity Professional Certificate</h3>
+          <p>9-course professional program covering Python, Linux, SQL, SIEM tools, and Intrusion Detection Systems
+            (IDS).</p>
+          <div class="cert-date">Jun 2025 — Coursera</div>
+        </div>
+        <div class="cert-card reveal-el">
+          <div class="card-corner tl"></div>
+          <div class="card-corner tr"></div>
+          <div class="card-corner bl"></div>
+          <div class="card-corner br"></div>
+          <div class="cert-issuer">STANFORD</div>
+          <h3>Machine Learning Specialization</h3>
+          <p>3-course specialization by Andrew Ng covering supervised learning, neural networks, unsupervised learning,
+            and reinforcement learning.</p>
+          <div class="cert-date">Jan 2025 — Coursera × DeepLearning.AI</div>
+        </div>
+        <div class="cert-card reveal-el">
+          <div class="card-corner tl"></div>
+          <div class="card-corner tr"></div>
+          <div class="card-corner bl"></div>
+          <div class="card-corner br"></div>
+          <div class="cert-issuer">CISCO</div>
+          <h3>Ethical Hacker</h3>
+          <p>Networking Academy certification covering ethical hacking methodologies, penetration testing, and security
+            assessment techniques.</p>
+          <div class="cert-date">Feb 2025 — Networking Academy</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" class="section">
+      <div class="section-header">
+        <span class="section-num">08</span>
+        <h2 class="section-title">&gt;&gt; ESTABLISH COMMUNICATION</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info reveal-el">
+          <div class="card-corner tl"></div>
+          <div class="card-corner tr"></div>
+          <div class="card-corner bl"></div>
+          <div class="card-corner br"></div>
+          <h3>COMMUNICATION CHANNELS</h3>
+          <div class="contact-item">
+            <span class="contact-label">▸ EMAIL:</span>
+            <a href="mailto:dhineshravi30@gmail.com">dhineshravi30@gmail.com</a>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">▸ MOBILE:</span>
+            <a href="tel:+917358856316">+91 7358856316</a>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">▸ LINKEDIN:</span>
+            <a href="https://linkedin.com/in/dinesh-ravichandran-607bbb326" target="_blank">dinesh-ravichandran</a>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">▸ GITHUB:</span>
+            <a href="https://github.com/dhina-514" target="_blank">dhina-514</a>
+          </div>
+          <div class="contact-divider"></div>
+          <div class="contact-item">
+            <span class="contact-label">▸ LOCATION:</span>
+            <span>Coimbatore, Tamil Nadu, India</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">▸ STATUS:</span>
+            <span class="accent">OPEN TO OPPORTUNITIES</span>
+          </div>
+        </div>
+        <div class="contact-form-wrap reveal-el">
+          <div class="card-corner tl"></div>
+          <div class="card-corner tr"></div>
+          <div class="card-corner bl"></div>
+          <div class="card-corner br"></div>
+          <h3>SEND TRANSMISSION</h3>
+          <form id="contact-form" class="contact-form">
+            <div class="form-group">
+              <label for="c-name">AGENT NAME</label>
+              <input type="text" id="c-name" placeholder="Enter your codename..." required>
+            </div>
+            <div class="form-group">
+              <label for="c-email">COMM CHANNEL</label>
+              <input type="email" id="c-email" placeholder="your.email@domain.com" required>
+            </div>
+            <div class="form-group">
+              <label for="c-msg">MESSAGE</label>
+              <textarea id="c-msg" rows="5" placeholder="Type your message here..." required></textarea>
+            </div>
+            <button type="submit" class="btn-cyber btn-primary" style="width:100%">
+              <span class="btn-border"></span>
+              <span class="btn-content">▶ TRANSMIT MESSAGE</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer id="footer">
+    <div class="footer-content">
+      <div class="footer-line"></div>
+      <p>⟐ DESIGNED & DEVELOPED BY <span class="accent">DINESH R</span> — 2025</p>
+      <p class="footer-sub">// Cybersecurity Engineer • Full-Stack Developer • Open Source Contributor</p>
+      <div class="footer-links">
+        <a href="https://github.com/dhina-514" target="_blank">GitHub</a>
+        <a href="https://linkedin.com/in/dinesh-ravichandran-607bbb326" target="_blank">LinkedIn</a>
+        <a href="https://leetcode.com/u/dinesh0510/" target="_blank">LeetCode</a>
+        <a href="https://www.npmjs.com/package/devmind-ai" target="_blank">NPM</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>
